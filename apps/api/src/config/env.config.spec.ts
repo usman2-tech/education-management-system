@@ -86,4 +86,18 @@ describe('Environment Configuration Loader (Production Security)', () => {
     expect(cfg.enableDevAuthTokens).toBe(false); // strictly false in prod
     expect(cfg.internalServiceSecret).toBe('a_very_secure_internal_secret_key_32chars');
   });
+
+  it('should resolve UPLOAD_DIR when explicitly provided in environment', () => {
+    process.env.UPLOAD_DIR = '/custom/persistent/storage/uploads';
+    const cfg = loadConfig();
+    expect(cfg.uploadDir).toContain('uploads');
+  });
+
+  it('should provide default uploadDir and maxFileSizeBytes when omitted', () => {
+    delete process.env.UPLOAD_DIR;
+    delete process.env.MAX_FILE_SIZE_BYTES;
+    const cfg = loadConfig();
+    expect(cfg.uploadDir).toBeDefined();
+    expect(cfg.maxFileSizeBytes).toBe(10485760);
+  });
 });

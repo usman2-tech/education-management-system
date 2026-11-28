@@ -76,6 +76,8 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-https://ems.yourdomain.com}
       SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      UPLOAD_DIR: /app/apps/api/uploads
+      MAX_FILE_SIZE_BYTES: ${MAX_FILE_SIZE_BYTES:-10485760}
     volumes:
       - ems_uploads:/app/apps/api/uploads
     networks:
@@ -105,7 +107,6 @@ services:
       AI_MOCK_FALLBACK: ${AI_MOCK_FALLBACK:-false}
     networks:
       - ems-backend-net
-      - ems-frontend-net
 
   # ----------------------------------------------------------------------------
   # 5. Next.js Frontend Web Application

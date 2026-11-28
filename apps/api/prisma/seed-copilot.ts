@@ -1,9 +1,12 @@
 import { PrismaClient, UserRole } from '@prisma/client';
 import { AICopilotContentType, AICopilotDraftStatus } from '@ems/contracts';
 
-const prisma = new PrismaClient();
+let prisma = new PrismaClient();
 
-async function main() {
+export async function seedCopilot(client?: PrismaClient) {
+  if (client) {
+    prisma = client;
+  }
   console.log('[Seed-Copilot] Seeding realistic AI Teacher Copilot drafts...');
 
   const teacher = await prisma.user.findFirst({
@@ -445,11 +448,17 @@ async function main() {
   console.log(`[Seed-Copilot] Complete! Total drafts in database for teacher: ${count}`);
 }
 
-main()
-  .catch((e) => {
-    console.error('[Seed-Copilot] Error:', e);
+if (require.main === module) {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    console.error('[SEED GUARD] Refusing to seed demo fixtures in production environment without ALLOW_DEMO_SEED=true.');
     process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  }
+  seedCopilot()
+    .catch((e) => {
+      console.error('[Seed-Copilot] Error:', e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}

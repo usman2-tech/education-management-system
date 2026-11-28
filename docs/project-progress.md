@@ -43,6 +43,17 @@ Feature lifecycle states:
 | **TASK-020.1** | Comprehensive Evaluator-Ready README Documentation | **MERGED** | `develop` | `1bab8d5` | Integrated into develop |
 | **TASK-035** | Public Release Security Hardening (SEC-001 & SEC-002) | **AUTOMATED TESTED** | `security/task-035-public-release-hardening` | `3934ce4` | Verified All Security Tests Passing |
 | **TASK-035.1** | Transitive Dependency CVE Remediation & Overrides Resolution | **AUTOMATED TESTED** | `security/task-035-public-release-hardening` | In Progress | High/Low Prod Vulnerabilities 0 |
-| **TASK-031** | Complete EMS Integration & System-Wide Verification | **IN PROGRESS** | `develop` | Current | Testing & Verification |
-| **TASK-036** | Azure HTTPS Bootstrap & Deployment Reliability Fix | **AUTOMATED TESTED** | `fix/task-036-azure-https-bootstrap` | Pending Commit | Awaiting PR & Verification |
+| **TASK-031** | Complete EMS Integration & System-Wide Verification | **APPROVED** | `develop` | Current | Testing & Verification Complete |
+| **TASK-036** | Cloud/Azure Deployment Work (SUPERSEDED by Portfolio Pivot) | **SUPERSEDED** | N/A | Closed | Discontinued per Portfolio Directive |
+
+---
+
+## Revised Project Roadmap (GitHub Portfolio & Local Reproducibility)
+
+- **Phase 5: Final stabilization and optimization** — **COMPLETED** (Automated tests, unified seed orchestration, AI mock mode, perimeter hardening verified)
+- **Phase 6: Cross-platform installation, Docker configuration, and portable environment setup** — **PENDING USER APPROVAL**
+- **Phase 7: Professional documentation, screenshots, automated CI, and GitHub repository preparation** — **PLANNED**
+- **Phase 8: Fresh installation verification and final acceptance testing** — **PLANNED**
+- **Phase 9: GitHub publication and portfolio handover** — **PLANNED**
+
 

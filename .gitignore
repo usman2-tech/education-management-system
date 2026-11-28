@@ -70,4 +70,14 @@ dump.rdb
 apps/api/uploads/*
 !apps/api/uploads/**/.gitkeep
 scratch/
+backups/
+*.dump
+*.sql
+*.pem
+*.key
+.system_generated/
+scripts/.ems_pids*
+apps/api/.env
+apps/ai-service/.env
+
 

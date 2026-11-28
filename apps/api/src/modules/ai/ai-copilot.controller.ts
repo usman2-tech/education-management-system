@@ -188,12 +188,15 @@ export class AiCopilotController {
   }
 
   @Post('parent-notice')
+  @Post('draft-notice')
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Draft parent communication for administrative review' })
   async draftParentNotice(
     @CurrentUser() user: AuthUser,
-    @Body() dto: { subject: string; body: string; classSectionId?: string },
+    @Body() dto: { subject?: string; body?: string; noticeType?: string; keyPoints?: string | string[]; urgency?: string; classSectionId?: string },
   ) {
-    return this.copilotService.draftParentNotice(user, dto);
+    const subject = dto.subject || dto.noticeType || 'Parent Communication Notice';
+    const body = dto.body || (Array.isArray(dto.keyPoints) ? dto.keyPoints.join('; ') : dto.keyPoints) || 'Notice content';
+    return this.copilotService.draftParentNotice(user, { subject, body, classSectionId: dto.classSectionId });
   }
 }

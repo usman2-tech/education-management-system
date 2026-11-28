@@ -44,6 +44,7 @@ import {
 } from './dto/documents.dto';
 import * as fs from 'fs';
 import * as path from 'path';
+import { config } from '../../config/env.config';
 
 export interface GroundedSearchResult {
   documentId: string;
@@ -66,7 +67,7 @@ export class DocumentsService {
     private readonly prisma: PrismaService,
     private readonly communicationsService: CommunicationsService,
   ) {
-    this.storageDir = path.resolve(process.cwd(), 'uploads', 'documents');
+    this.storageDir = path.join(config.uploadDir, 'documents');
     if (!fs.existsSync(this.storageDir)) {
       try {
         fs.mkdirSync(this.storageDir, { recursive: true });
