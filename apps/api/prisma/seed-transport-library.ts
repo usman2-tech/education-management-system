@@ -23,9 +23,12 @@ import {
   LibraryFineStatus,
 } from '@prisma/client';
 
-const prisma = new PrismaClient();
+let prisma = new PrismaClient();
 
-async function main() {
+export async function seedTransportLibrary(client?: PrismaClient) {
+  if (client) {
+    prisma = client;
+  }
   console.log('--- Starting Transport & Library Seeding (TASK 027 + TASK 028) ---');
 
   const schools = await prisma.school.findMany({
@@ -571,11 +574,17 @@ async function main() {
   console.log('--- Transport & Library Seeding Completed Successfully ---');
 }
 
-main()
-  .catch((e) => {
-    console.error('Error running transport & library seed script:', e);
+if (require.main === module) {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    console.error('[SEED GUARD] Refusing to seed demo fixtures in production environment without ALLOW_DEMO_SEED=true.');
     process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  }
+  seedTransportLibrary()
+    .catch((e) => {
+      console.error('Transport/Library seed error:', e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}

@@ -1,8 +1,11 @@
 import { PrismaClient, UserRole } from '@prisma/client';
 
-const prisma = new PrismaClient();
+let prisma = new PrismaClient();
 
-async function main() {
+export async function seedTutorParent(client?: PrismaClient) {
+  if (client) {
+    prisma = client;
+  }
   console.log('[Seed-Tutor-Parent] Seeding realistic AI Student Tutor and Parent Assistant fixtures...');
 
   // Find target student
@@ -676,11 +679,17 @@ async function main() {
   console.log('[Seed-Tutor-Parent] Seed completed successfully!');
 }
 
-main()
-  .catch((e) => {
-    console.error('[Seed-Tutor-Parent] Seed failed:', e);
+if (require.main === module) {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    console.error('[SEED GUARD] Refusing to seed demo fixtures in production environment without ALLOW_DEMO_SEED=true.');
     process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  }
+  seedTutorParent()
+    .catch((e) => {
+      console.error('[Seed-Tutor-Parent] Seed failed:', e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}

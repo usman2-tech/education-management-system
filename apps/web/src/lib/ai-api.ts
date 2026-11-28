@@ -155,13 +155,25 @@ export const aiCopilotApi = {
 
   async draftParentNotice(dto: {
     studentId?: string;
-    noticeType: string;
-    keyPoints: string[];
+    noticeType?: string;
+    keyPoints?: string | string[];
     urgency?: string;
+    subject?: string;
+    body?: string;
+    classSectionId?: string;
   }): Promise<any> {
-    return apiClient.request('/ai/copilot/draft-notice', {
+    const subject = dto.subject || dto.noticeType || 'Parent Advisory Notice';
+    const bodyText = dto.body || (Array.isArray(dto.keyPoints) ? dto.keyPoints.join('; ') : dto.keyPoints) || '';
+    return apiClient.request('/ai/copilot/parent-notice', {
       method: 'POST',
-      body: JSON.stringify(dto),
+      body: JSON.stringify({
+        subject,
+        body: bodyText,
+        classSectionId: dto.classSectionId,
+        noticeType: dto.noticeType,
+        keyPoints: dto.keyPoints,
+        urgency: dto.urgency,
+      }),
     });
   },
 };

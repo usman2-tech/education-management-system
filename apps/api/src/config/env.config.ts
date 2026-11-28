@@ -9,6 +9,9 @@
  * Sanitizes sensitive values and ensures production secrets are not omitted.
  */
 
+import * as path from 'path';
+import * as fs from 'fs';
+
 export interface AppConfig {
   nodeEnv: string;
   isProduction: boolean;
@@ -28,6 +31,8 @@ export interface AppConfig {
   internalServiceSecret: string;
   enableDevAuthTokens: boolean;
   emailServiceEnabled: boolean;
+  uploadDir: string;
+  maxFileSizeBytes: number;
 }
 
 const DEFAULT_JWT_SECRET = 'super_secret_jwt_access_key_ems_institutional_2026';
@@ -70,6 +75,15 @@ export const loadConfig = (): AppConfig => {
   // Out-of-band email delivery check
   const emailServiceEnabled =
     process.env.EMAIL_SERVICE_ENABLED === 'true' || Boolean(process.env.SMTP_HOST);
+
+  // Persistent storage directory resolution (BUG-001 Hardening)
+  const fallbackUploadDir = fs.existsSync(path.resolve(process.cwd(), 'apps', 'api', 'uploads'))
+    ? path.resolve(process.cwd(), 'apps', 'api', 'uploads')
+    : path.resolve(process.cwd(), 'uploads');
+  const uploadDir = process.env.UPLOAD_DIR
+    ? path.resolve(process.env.UPLOAD_DIR)
+    : fallbackUploadDir;
+  const maxFileSizeBytes = parseInt(process.env.MAX_FILE_SIZE_BYTES || '10485760', 10);
 
   // Production strict validations
   if (isProduction) {
@@ -121,6 +135,8 @@ export const loadConfig = (): AppConfig => {
     internalServiceSecret,
     enableDevAuthTokens,
     emailServiceEnabled,
+    uploadDir,
+    maxFileSizeBytes,
   };
 };
 

@@ -29,6 +29,7 @@ import {
 import * as fs from 'fs';
 import * as path from 'path';
 import { ClassesService } from './classes.service';
+import { config } from '../../config/env.config';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -387,7 +388,7 @@ export class ClassesController {
   @Get('classes/students/photos/:filename')
   serveStudentPhoto(@Param('filename') filename: string, @Res() res: any) {
     const safeFilename = path.basename(filename);
-    const filePath = path.resolve(process.cwd(), 'uploads', 'student-photos', safeFilename);
+    const filePath = path.join(config.uploadDir, 'student-photos', safeFilename);
     if (!fs.existsSync(filePath)) {
       throw new NotFoundException('Photo not found');
     }

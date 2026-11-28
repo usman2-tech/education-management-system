@@ -14,6 +14,7 @@ RUN apk add --no-cache libc6-compat
 # Copy root workspace manifests
 COPY package*.json ./
 COPY packages/contracts/package*.json ./packages/contracts/
+COPY packages/ui/package*.json ./packages/ui/
 COPY apps/web/package*.json ./apps/web/
 COPY apps/api/package*.json ./apps/api/
 
@@ -23,6 +24,9 @@ RUN npm ci
 # Copy contracts source and build
 COPY packages/contracts/ ./packages/contracts/
 RUN npm run build --workspace=packages/contracts
+
+COPY packages/ui/ ./packages/ui/
+RUN npm run build --workspace=packages/ui
 
 # Copy frontend source
 COPY apps/web/ ./apps/web/
@@ -51,6 +55,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
+ENV INTERNAL_API_URL=http://api:4000
 
 # Install curl for container healthchecks
 RUN apk add --no-cache curl
@@ -64,6 +69,8 @@ COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages/contracts/dist ./packages/contracts/dist
 COPY --from=builder /app/packages/contracts/package.json ./packages/contracts/package.json
+COPY --from=builder /app/packages/ui/dist ./packages/ui/dist
+COPY --from=builder /app/packages/ui/package.json ./packages/ui/package.json
 COPY --from=builder /app/apps/web/public ./apps/web/public
 COPY --from=builder /app/apps/web/.next ./apps/web/.next
 COPY --from=builder /app/apps/web/package.json ./apps/web/package.json

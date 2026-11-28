@@ -41,10 +41,20 @@ import {
 } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
+import { seedFees } from './seed-fees';
+import { seedTransportLibrary } from './seed-transport-library';
+import { seedDocuments } from './seed-documents-task-026';
+import { seedCopilot } from './seed-copilot';
+import { seedTutorParent } from './seed-tutor-parent';
+import { seedCommunications } from './seed-communications-task-030';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    console.error('[SEED GUARD] Refusing to seed demo fixtures in production environment without ALLOW_DEMO_SEED=true.');
+    process.exit(1);
+  }
   console.log('--- Starting Institutional Fixtures Seeding (TASK 009 Demo Data) ---');
 
   // Common password hash for development accounts
@@ -1916,15 +1926,42 @@ async function main() {
   }
   console.log('[Seed] 8 AI Academic Assistant seed conversations verified');
 
-  console.log('--- Institutional Fixtures Seeding Complete (TASKS 001–022 Ready) ---');
+  // ---------------------------------------------------------------------------
+  // Master Domain Module Orchestration (TASKS 021 - 030)
+  // ---------------------------------------------------------------------------
+  console.log('\n--- Orchestrating Domain Module Fixtures ---');
+
+  console.log('[Orchestrator] 1/6 Seeding Student Fees & Financial Records...');
+  await seedFees(prisma);
+
+  console.log('[Orchestrator] 2/6 Seeding Transport & Library Fixtures...');
+  await seedTransportLibrary(prisma);
+
+  console.log('[Orchestrator] 3/6 Seeding Institutional Policy Documents...');
+  await seedDocuments(prisma);
+
+  console.log('[Orchestrator] 4/6 Seeding AI Teacher Copilot Drafts...');
+  await seedCopilot(prisma);
+
+  console.log('[Orchestrator] 5/6 Seeding AI Student Tutor & Parent Assistant Fixtures...');
+  await seedTutorParent(prisma);
+
+  console.log('[Orchestrator] 6/6 Seeding Direct Messaging & Automated Notifications...');
+  await seedCommunications(prisma);
+
+  console.log('\n============================================================');
+  console.log('--- ALL Institutional Fixtures Seeded Successfully (TASKS 001–030 Complete) ---');
+  console.log('============================================================\n');
 
 }
 
-main()
-  .catch((e) => {
+if (require.main === module) {
+  main()
+    .catch((e) => {
     console.error('Seeding error:', e);
     process.exit(1);
   })
   .finally(async () => {
     await prisma.$disconnect();
   });
+}

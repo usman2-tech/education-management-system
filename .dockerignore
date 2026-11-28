@@ -1,0 +1,63 @@
+# Git and VCS
+.git
+.gitignore
+.gitattributes
+.github
+
+# Dependencies and caches
+node_modules
+**/node_modules
+.pnp
+.pnp.js
+.npm
+
+# Python environments and byte-code
+.venv*
+apps/ai-service/.venv*
+__pycache__
+**/*.py[cod]
+*$py.class
+*.pytest_cache
+**/.pytest_cache
+
+# Next.js and build artifacts
+.next
+apps/web/.next
+dist
+apps/api/dist
+packages/*/dist
+*.tsbuildinfo
+
+# Local Environment files (NEVER copy into Docker builds)
+.env
+.env.*
+!.env.example
+apps/api/.env
+apps/api/.env.*
+!apps/api/.env.example
+apps/web/.env
+apps/web/.env.*
+!apps/web/.env.example
+apps/ai-service/.env
+apps/ai-service/.env.*
+!apps/ai-service/.env.example
+
+# Local uploads and databases
+apps/api/uploads/*
+!apps/api/uploads/**/.gitkeep
+backups
+*.dump
+*.sql
+*.sqlite
+
+# IDE & Editor files
+.vscode
+.idea
+*.swp
+*.swo
+
+# Antigravity & OS metadata
+.system_generated
+scratch
+.DS_Store
+Thumbs.db

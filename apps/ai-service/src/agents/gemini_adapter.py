@@ -35,7 +35,14 @@ class GeminiAdapter:
         self.max_retries: int = settings.gemini_max_retries or 3
         self.client = None
 
-        if GENAI_AVAILABLE and self.api_key and self.api_key.strip() and self.api_key != "your_gemini_api_key_here":
+        if (
+            GENAI_AVAILABLE
+            and self.api_key
+            and self.api_key.strip()
+            and self.api_key != "your_gemini_api_key_here"
+            and not self.api_key.startswith("replace_with_")
+            and self.api_key.lower() != "mock"
+        ):
             try:
                 self.client = genai.Client(api_key=self.api_key.strip())
                 logger.info(f"Initialized Google Gen AI Client with model={self.model_name}")

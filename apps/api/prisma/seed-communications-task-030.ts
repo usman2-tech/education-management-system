@@ -14,9 +14,12 @@
 
 import { PrismaClient, UserRole, NotificationType } from '@prisma/client';
 
-const prisma = new PrismaClient();
+let prisma = new PrismaClient();
 
-async function main() {
+export async function seedCommunications(client?: PrismaClient) {
+  if (client) {
+    prisma = client;
+  }
   console.log('--- Starting Communications & Messaging Seeding (TASK 030) ---');
 
   const schools = await prisma.school.findMany({
@@ -346,11 +349,17 @@ async function main() {
   console.log('--- Communications & Messaging Seeding Complete ---');
 }
 
-main()
-  .catch((e) => {
-    console.error('Error seeding TASK 030 data:', e);
+if (require.main === module) {
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') {
+    console.error('[SEED GUARD] Refusing to seed demo fixtures in production environment without ALLOW_DEMO_SEED=true.');
     process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  }
+  seedCommunications()
+    .catch((e) => {
+      console.error('Communications seed error:', e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}

@@ -43,6 +43,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import * as bcrypt from 'bcryptjs';
+import { config } from '../../config/env.config';
 import {
   CreateAcademicYearDto,
   UpdateAcademicYearDto,
@@ -1366,7 +1367,7 @@ export class ClassesService {
       throw new BadRequestException('Unsupported image format. Allowed formats: JPG, PNG, and WebP.');
     }
 
-    const uploadDir = path.resolve(process.cwd(), 'uploads', 'student-photos');
+    const uploadDir = path.join(config.uploadDir, 'student-photos');
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
@@ -1391,7 +1392,7 @@ export class ClassesService {
 
   private removeStudentPhotoFile(avatarUrl?: string | null): void {
     if (!avatarUrl || !avatarUrl.includes('/api/v1/classes/students/photos/')) return;
-    const uploadDir = path.resolve(process.cwd(), 'uploads', 'student-photos');
+    const uploadDir = path.join(config.uploadDir, 'student-photos');
     const fileName = path.basename(avatarUrl);
     const filePath = path.join(uploadDir, fileName);
     if (fs.existsSync(filePath)) {
