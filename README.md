@@ -15,6 +15,69 @@ Designed for reproducible local execution on Windows, Linux, and macOS workstati
 
 ---
 
+## Application Showcase
+
+### Featured: Campus Academic Overview & Operational Control Center
+Centralized administrative dashboard displaying real-time campus enrollment, faculty metrics, daily attendance rates, academic performance trends, and department grade distribution.
+
+<p align="center">
+  <img src="docs/screenshots/01-admin-academic-dashboard.png" alt="Campus Academic Overview & Administrator Dashboard" width="100%" />
+</p>
+
+### Key Modules & Role-Based Workspaces
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>AI Teacher Copilot (Pedagogical Planning)</h4>
+      <img src="docs/screenshots/02-ai-teacher-copilot.png" alt="AI Teacher Copilot" width="100%" />
+      <p><em>Curriculum-aligned lesson plan generation, assignment rubrics, and automated grading assistance powered by Google Gemini.</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>AI Student Copilot (Socratic Study Companion)</h4>
+      <img src="docs/screenshots/03-ai-student-copilot.jpg" alt="AI Student Copilot" width="100%" />
+      <p><em>Interactive concept breakdown, practice quiz generation, revision planner, and guided homework hints for students.</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>Daily Attendance & NFC Gate Management</h4>
+      <img src="docs/screenshots/04-attendance-management.png" alt="Attendance Management" width="100%" />
+      <p><em>Classroom session roll calls, NFC contactless card gate logs, conflict auditing, and institutional presence analytics.</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>Student Academic Standing & Report Card</h4>
+      <img src="docs/screenshots/05-student-grades-report-card.png" alt="Student Report Card" width="100%" />
+      <p><em>Cumulative GPA tracking, subject-level grades, continuous assessment trends, and downloadable official report cards.</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>Student Self-Service: Fees & Invoices</h4>
+      <img src="docs/screenshots/06-student-fees-tuition.png" alt="Student Fees and Tuition" width="100%" />
+      <p><em>Institutional tuition billing, breakdown of paid vs. outstanding balances, payment receipts, and fee transaction logs.</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>Child School Bus & Live GPS Radar</h4>
+      <img src="docs/screenshots/07-child-bus-live-gps.jpg" alt="Live Bus GPS Tracker" width="100%" />
+      <p><em>Real-time satellite vehicle tracking, transit stops, arrival ETA, and passenger boarding logs for parents.</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>Multi-Channel Direct Messaging</h4>
+      <img src="docs/screenshots/08-direct-messaging-inbox.png" alt="Direct Messaging Inbox" width="100%" />
+      <p><em>Unified communications hub connecting teachers, parents, students, and administration with thread history and unread badges.</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4>Interactive Swagger OpenAPI Documentation</h4>
+      <img src="docs/assets/screenshots/02-swagger-api-docs.png" alt="Swagger OpenAPI Documentation" width="100%" />
+      <p><em>Full REST API contract specifications covering 24+ domain controllers, authentication schemas, and microservice endpoints.</em></p>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## System Architecture
 
