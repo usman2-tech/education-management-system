@@ -34,7 +34,6 @@ if (Test-Path $pidFile) {
 $targetPorts = @($WebPort, $ApiPort, $PgPort, $AiPort)
 
 function Test-EmsOwnership($procId, $port) {
-    # Check recorded PID map first
     if ($recordedPids.Values -contains $procId) {
         return $true
     }
@@ -45,7 +44,6 @@ function Test-EmsOwnership($procId, $port) {
             $cmd = $cimProc.CommandLine
             $path = $cimProc.ExecutablePath
 
-            # Check if command line or executable references repository or known EMS patterns
             if ($cmd -match "school managment system" -or 
                 $cmd -match "apps[\\/]api" -or 
                 $cmd -match "apps[\\/]web" -or 
@@ -56,7 +54,6 @@ function Test-EmsOwnership($procId, $port) {
                 return $true
             }
 
-            # Check if process is Node, Python, or Postgres running in project tree
             if ($path -match "node\.exe" -or $path -match "python\.exe" -or $path -match "postgres\.exe") {
                 if ($cmd -match [regex]::Escape($RootPath)) {
                     return $true
@@ -84,23 +81,22 @@ foreach ($port in $targetPorts) {
 
                 $isOwned = Test-EmsOwnership -procId $procId -port $port
                 if (-not $isOwned) {
-                    Write-Host "  ⚠ SKIPPING PID $procId ($procName) on port $port: Not verified as an EMS process." -ForegroundColor DarkYellow
+                    Write-Host "  [WARN] SKIPPING PID $procId ($procName) on port $port: Not verified as an EMS process." -ForegroundColor DarkYellow
                     continue
                 }
 
                 Write-Host "Stopping verified EMS process on port $port (PID: $procId - $procName)..." -ForegroundColor Yellow
                 Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
-                Write-Host "  ✔ Successfully stopped process $procId on port $port" -ForegroundColor Green
+                Write-Host "  [OK] Successfully stopped process $procId on port $port" -ForegroundColor Green
             } catch {
-                Write-Host "  ⚠ Could not terminate PID $procId: $_" -ForegroundColor DarkYellow
+                Write-Host "  [WARN] Could not terminate PID $procId: $_" -ForegroundColor DarkYellow
             }
         }
     } else {
-        Write-Host "  ✔ Port $port is already inactive." -ForegroundColor Gray
+        Write-Host "  [INFO] Port $port is already inactive." -ForegroundColor Gray
     }
 }
 
-# Clean up PID file
 if (Test-Path $pidFile) {
     Remove-Item -Path $pidFile -Force -ErrorAction SilentlyContinue
 }

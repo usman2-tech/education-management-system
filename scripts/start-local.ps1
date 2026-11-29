@@ -51,7 +51,7 @@ $pgConn = Get-NetTCPConnection -LocalPort $PgPort -ErrorAction SilentlyContinue 
 if ($pgConn) {
     $existingPid = $pgConn.OwningProcess[0]
     $pidMap["postgres"] = $existingPid
-    Write-Host "  ✔ PostgreSQL is already listening on port $PgPort (PID: $existingPid)" -ForegroundColor Green
+    Write-Host "  [OK] PostgreSQL is already listening on port $PgPort (PID: $existingPid)" -ForegroundColor Green
 } else {
     $pgCmd = Get-Command postgres.exe -ErrorAction SilentlyContinue
     $pgExe = if ($env:PG_EXE) { 
@@ -88,7 +88,7 @@ if ($pgConn) {
     $pgProc = Start-Process -FilePath $pgExe -ArgumentList "-D `"$pgData`" -p $PgPort" -WindowStyle Hidden -PassThru
     $pidMap["postgres"] = $pgProc.Id
     Start-Sleep -Seconds 3
-    Write-Host "  ✔ PostgreSQL started on port $PgPort (PID: $($pgProc.Id))" -ForegroundColor Green
+    Write-Host "  [OK] PostgreSQL started on port $PgPort (PID: $($pgProc.Id))" -ForegroundColor Green
 }
 
 # 2. Start FastAPI AI Microservice
@@ -97,7 +97,7 @@ $aiConn = Get-NetTCPConnection -LocalPort $AiPort -ErrorAction SilentlyContinue 
 if ($aiConn) {
     $existingPid = $aiConn.OwningProcess[0]
     $pidMap["ai"] = $existingPid
-    Write-Host "  ✔ FastAPI AI Service is already listening on port $AiPort (PID: $existingPid)" -ForegroundColor Green
+    Write-Host "  [OK] FastAPI AI Service is already listening on port $AiPort (PID: $existingPid)" -ForegroundColor Green
 } else {
     $aiVenv310 = Join-Path $RootPath "apps\ai-service\.venv310\Scripts\python.exe"
     $aiVenvDefault = Join-Path $RootPath "apps\ai-service\.venv\Scripts\python.exe"
@@ -124,7 +124,7 @@ if ($aiConn) {
     $aiProc = Start-Process -FilePath $aiVenv -ArgumentList "-m uvicorn src.main:app --host 127.0.0.1 --port $AiPort" -WorkingDirectory $aiDir -WindowStyle Hidden -PassThru
     $pidMap["ai"] = $aiProc.Id
     Start-Sleep -Seconds 3
-    Write-Host "  ✔ FastAPI AI Service started on port $AiPort (PID: $($aiProc.Id))" -ForegroundColor Green
+    Write-Host "  [OK] FastAPI AI Service started on port $AiPort (PID: $($aiProc.Id))" -ForegroundColor Green
 }
 
 # 3. Start NestJS Backend API
@@ -133,13 +133,13 @@ $apiConn = Get-NetTCPConnection -LocalPort $ApiPort -ErrorAction SilentlyContinu
 if ($apiConn) {
     $existingPid = $apiConn.OwningProcess[0]
     $pidMap["api"] = $existingPid
-    Write-Host "  ✔ NestJS API is already listening on port $ApiPort (PID: $existingPid)" -ForegroundColor Green
+    Write-Host "  [OK] NestJS API is already listening on port $ApiPort (PID: $existingPid)" -ForegroundColor Green
 } else {
     Write-Host "  Starting NestJS API on port $ApiPort..." -ForegroundColor Yellow
     $apiProc = Start-Process -FilePath "cmd.exe" -ArgumentList "/c npm run start:dev --workspace=apps/api" -WorkingDirectory $RootPath -WindowStyle Hidden -PassThru
     $pidMap["api"] = $apiProc.Id
     Start-Sleep -Seconds 5
-    Write-Host "  ✔ NestJS API startup initiated on port $ApiPort (PID: $($apiProc.Id))" -ForegroundColor Green
+    Write-Host "  [OK] NestJS API startup initiated on port $ApiPort (PID: $($apiProc.Id))" -ForegroundColor Green
 }
 
 # 4. Start Next.js Frontend
@@ -148,13 +148,13 @@ $webConn = Get-NetTCPConnection -LocalPort $WebPort -ErrorAction SilentlyContinu
 if ($webConn) {
     $existingPid = $webConn.OwningProcess[0]
     $pidMap["web"] = $existingPid
-    Write-Host "  ✔ Next.js Frontend is already listening on port $WebPort (PID: $existingPid)" -ForegroundColor Green
+    Write-Host "  [OK] Next.js Frontend is already listening on port $WebPort (PID: $existingPid)" -ForegroundColor Green
 } else {
     Write-Host "  Starting Next.js Frontend on port $WebPort..." -ForegroundColor Yellow
     $webProc = Start-Process -FilePath "cmd.exe" -ArgumentList "/c npm run dev:web" -WorkingDirectory $RootPath -WindowStyle Hidden -PassThru
     $pidMap["web"] = $webProc.Id
     Start-Sleep -Seconds 5
-    Write-Host "  ✔ Next.js Frontend startup initiated on port $WebPort (PID: $($webProc.Id))" -ForegroundColor Green
+    Write-Host "  [OK] Next.js Frontend startup initiated on port $WebPort (PID: $($webProc.Id))" -ForegroundColor Green
 }
 
 # Persist PID map for verified shutdown
