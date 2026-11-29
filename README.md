@@ -15,34 +15,6 @@ Designed for reproducible local execution on Windows, Linux, and macOS workstati
 
 ---
 
-## Visual Showcase
-
-Representative views from the live running application using synthetic demonstration records:
-
-### 1. Platform & School Administrator Portals
-| Modern Authentication Portal | School Administrator Operations Dashboard |
-|:---:|:---:|
-| ![Login Portal](docs/assets/screenshots/01-login-screen.png)(<img width="447" height="240" alt="Picture1-demo" src="https://github.com/user-attachments/assets/d9a6f277-6d6a-4e27-abf3-6d16dd3839ba" />
-
-
-) |
-
-### 2. Academic Operations & Financial Management
-| Daily Attendance & NFC Tracking | Student Fee Billing & Finance |
-|:---:|:---:|
-| ![Attendance Management](docs/assets/screenshots/04-attendance-management.png) | ![Fee Management](docs/assets/screenshots/05-fee-management.png) |
-
-### 3. Fleet Transport & Realtime GPS Tracking
-| Fleet Transport Management | Interactive Swagger OpenAPI Documentation |
-|:---:|:---:|
-| ![Transport Management](docs/assets/screenshots/06-transport-fleet.png) | ![Swagger API Docs](docs/assets/screenshots/02-swagger-api-docs.png) |
-
-### 4. Agentic AI Assistants (Gemini & Mock Fallback)
-| AI Teacher Copilot (Pedagogical Planning) | AI Student Socratic Tutor |
-|:---:|:---:|
-| ![AI Teacher Copilot](docs/assets/screenshots/07-ai-teacher-copilot.png) | ![AI Student Tutor](docs/assets/screenshots/08-ai-student-tutor.png) |
-
----
 
 ## System Architecture
 
