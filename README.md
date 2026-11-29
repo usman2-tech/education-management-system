@@ -22,7 +22,7 @@ Representative views from the live running application using synthetic demonstra
 ### 1. Platform & School Administrator Portals
 | Modern Authentication Portal | School Administrator Operations Dashboard |
 |:---:|:---:|
-| ![Login Portal](docs/assets/screenshots/01-login-screen.png) | ![Admin Dashboard](<img width="595" height="320" alt="image" src="https://github.com/user-attachments/assets/487d2839-1d6a-4ddb-9785-c31558a533e8" />
+| ![Login Portal](docs/assets/screenshots/01-login-screen.png)(<img width="595" height="320" alt="image" src="https://github.com/user-attachments/assets/487d2839-1d6a-4ddb-9785-c31558a533e8" />
 
 ) |
 
